@@ -379,10 +379,18 @@ function closeAccess(){document.getElementById('accessModal').classList.remove('
   const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, phoneRe=/^[+\d][\d\s().-]{6,}$/;
   function validate(f){const i=f.querySelector('input'),v=i.value.trim();let ok=v.length>0;if(ok&&i.name==='email')ok=emailRe.test(v);if(ok&&i.name==='phone')ok=phoneRe.test(v);f.classList.toggle('err',!ok);return ok;}
   form.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const f=i.closest('.field');if(f.classList.contains('err'))validate(f);}));
-  form.addEventListener('submit',e=>{
+  const FORM_ENDPOINT='https://formsubmit.co/ajax/jai.surya@merynn.com';
+  form.addEventListener('submit',async e=>{
     e.preventDefault();let ok=true;form.querySelectorAll('.field').forEach(f=>{if(!validate(f))ok=false;});
     if(!ok){form.querySelector('.field.err input')?.focus();return;}
-    try{const lead=Object.fromEntries(new FormData(form).entries());lead.ts=new Date().toISOString();const all=JSON.parse(localStorage.getItem('meryn_leads')||'[]');all.push(lead);localStorage.setItem('meryn_leads',JSON.stringify(all));}catch(_){}
+    const btn=form.querySelector('button[type=submit]');const label=btn.innerHTML;btn.disabled=true;btn.textContent='Sending…';
+    const lead=Object.fromEntries(new FormData(form).entries());
+    try{
+      const r=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({...lead,_subject:'New Meryn AI waitlist signup: '+lead.company,_template:'table',_captcha:'false'})});
+      if(!r.ok)throw new Error('HTTP '+r.status);
+    }catch(err){btn.disabled=false;btn.innerHTML=label;alert('Sorry, that did not go through. Please try again in a moment.');return;}
+    btn.disabled=false;btn.innerHTML=label;
     form.reset();document.getElementById('formView').style.display='none';document.getElementById('successView').style.display='';
   });
 })();
