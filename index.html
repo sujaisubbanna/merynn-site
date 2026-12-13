@@ -379,7 +379,7 @@ function closeAccess(){document.getElementById('accessModal').classList.remove('
   const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, phoneRe=/^[+\d][\d\s().-]{6,}$/;
   function validate(f){const i=f.querySelector('input'),v=i.value.trim();let ok=v.length>0;if(ok&&i.name==='email')ok=emailRe.test(v);if(ok&&i.name==='phone')ok=phoneRe.test(v);f.classList.toggle('err',!ok);return ok;}
   form.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const f=i.closest('.field');if(f.classList.contains('err'))validate(f);}));
-  const FORM_ENDPOINT='https://formsubmit.co/ajax/jai.surya@merynn.com';
+  const FORM_ENDPOINT='https://formsubmit.co/ajax/cc516948ff9bc5ea0cd0311cb88f06de';
   form.addEventListener('submit',e=>{
     e.preventDefault();let ok=true;form.querySelectorAll('.field').forEach(f=>{if(!validate(f))ok=false;});
     if(!ok){form.querySelector('.field.err input')?.focus();return;}
