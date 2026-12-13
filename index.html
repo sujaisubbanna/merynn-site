@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meryn AI — The Agentic Ops Manager for MSMEs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='22'%20fill='%23e5243b'/%3E%3Cg%20stroke='%23fff'%20stroke-width='6.5'%20stroke-linecap='round'%20fill='none'%3E%3Cpath%20d='M33%2031%20L25%2015'/%3E%3Cpath%20d='M67%2031%20L75%2015'/%3E%3Cpath%20d='M13%2063%20C13%2040%2029%2027%2050%2027%20C71%2027%2087%2040%2087%2063%20C87%2080%2072%2088%2050%2088%20C28%2088%2013%2080%2013%2063%20Z'/%3E%3C/g%3E%3Ccircle%20cx='24'%20cy='13'%20r='6.5'%20fill='%23fff'/%3E%3Ccircle%20cx='76'%20cy='13'%20r='6.5'%20fill='%23fff'/%3E%3Cpath%20d='M29%2051%20Q50%2044%2071%2051%20L71%2063%20Q71%2071%2063%2071%20L37%2071%20Q29%2071%2029%2063%20Z'%20fill='%23fff'/%3E%3Ccircle%20cx='41'%20cy='59.5'%20r='4.6'%20fill='%23c8102e'/%3E%3Ccircle%20cx='59'%20cy='59.5'%20r='4.6'%20fill='%23c8102e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#131c32;        /* replaces black */
+    --navy-2:#0d1526;      /* darker panels */
+    --ink:#131c32;
+    --grey:#6a7180;
+    --grey-2:#b9bfc8;      /* two-tone light */
+    --sage:#f7e6e4;
+    --sage-2:#fbeeec;
+    --line:#e5e3dc;
+    --green:#d23636;
+    --green-br:#ff5a5a;
+    --white:#ffffff;
+    --bg:#ffffff;
+    --disp:'Hanken Grotesk',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --body:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;line-height:1.5}
+  ::selection{background:var(--green);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 26px}
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;line-height:1.02;color:var(--navy)}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--body);font-size:15px;font-weight:600;padding:15px 26px;border-radius:40px;cursor:pointer;border:1px solid transparent;transition:all .2s;line-height:1}
+  .btn svg{color:var(--green-br)}
+  .btn-primary{background:var(--navy);color:#fff}
+  .btn-primary:hover{background:#1d2a47}
+  .btn-light{background:var(--white);color:var(--navy);border-color:var(--line)}
+  .btn-light:hover{border-color:var(--navy)}
+  .btn-ghost{background:transparent;color:var(--navy);border-color:rgba(19,28,50,.22)}
+  .btn-ghost:hover{border-color:var(--navy)}
+
+  /* header */
+  header{position:fixed;top:14px;left:0;right:0;z-index:60}
+  .nav{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:44px;padding:10px 12px 10px 20px;box-shadow:0 10px 30px -18px rgba(19,28,50,.28)}
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{width:32px;height:32px;border-radius:9px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,#ff5a63,#e5243b 45%,#8f0f24);box-shadow:0 5px 16px rgba(229,36,59,.4)}
+  .mark svg{width:70%;height:70%}
+  .brand .wm{font-family:var(--disp);font-weight:800;letter-spacing:.02em;font-size:16px;line-height:1;color:var(--navy)}
+  .navlinks{display:flex;gap:28px}
+  .navlinks a{font-size:14px;font-weight:500;color:var(--navy);opacity:.75;transition:opacity .2s}
+  .navlinks a:hover{opacity:1}
+  .nav-cta{font-size:14px;font-weight:600;padding:11px 20px;border-radius:40px;background:var(--navy);color:#fff;cursor:pointer;border:none;transition:background .2s}
+  .nav-cta:hover{background:#1d2a47}
+
+  /* hero */
+  .hero{padding:150px 0 54px;text-align:center}
+  .hero h1{font-size:clamp(44px,8vw,96px);max-width:12ch;margin:0 auto}
+  .hero h1 .mut{color:var(--grey-2)}
+  .hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--grey);max-width:620px;margin:28px auto 34px;line-height:1.55}
+  .hero .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* hero media panel (navy, replaces black) */
+  .media{margin:60px auto 0;max-width:1200px;padding:0 26px;display:flex;justify-content:center}
+  .media-in{position:relative;background:var(--navy-2);border-radius:30px;min-height:440px;overflow:hidden;display:grid;place-items:center;padding:50px 24px}
+  .ring{position:absolute;width:420px;height:420px;border-radius:50%;
+    background:repeating-conic-gradient(var(--green-br) 0deg 2.4deg, transparent 2.4deg 6deg);
+    -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+            mask:radial-gradient(farthest-side, transparent calc(100% - 14px), #000 calc(100% - 13px));
+    animation:spin 28s linear infinite;opacity:.9}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .media-card{position:relative;z-index:2;width:100%;max-width:400px;background:var(--white);border-radius:18px;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);overflow:hidden}
+  .media-video{position:relative;z-index:2;width:100%;max-width:1100px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:transparent;box-shadow:0 30px 80px -34px rgba(0,0,0,.5)}
+  .media-video video{display:block;width:100%;height:100%;object-fit:cover}
+  .mc-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line)}
+  .mc-head .t{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--navy)}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--green);letter-spacing:.04em;text-transform:uppercase}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(210,54,54,.4)}50%{box-shadow:0 0 0 6px rgba(210,54,54,0)}}
+  .task{display:flex;align-items:flex-start;gap:11px;padding:13px 18px;border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px);animation:rise .5s forwards}
+  .task:last-of-type{border-bottom:none}
+  .task .tick{flex:none;width:21px;height:21px;border-radius:50%;background:rgba(210,54,54,.12);display:grid;place-items:center;color:var(--green)}
+  .task .tx b{display:block;font-size:13.5px;font-weight:600;color:var(--navy)}
+  .task .tx span{font-size:12px;color:#9aa0ab}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* logo strip */
+  .logos{padding:70px 0 20px;text-align:center}
+  .logos .lbl{font-size:14px;color:var(--grey);margin-bottom:28px}
+  .logos .row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 50px}
+  .logos .row span{font-size:19px;font-weight:700;font-family:var(--disp);color:var(--navy);opacity:.42;letter-spacing:-.01em;transition:opacity .25s}
+  .logos .row span:hover{opacity:.85}
+
+  /* big two-tone statement */
+  .statement{padding:110px 0}
+  .statement h2{font-size:clamp(32px,5.6vw,68px);max-width:16ch}
+  .statement h2 .mut{color:var(--grey-2)}
+
+  /* section head */
+  .shead{max-width:760px;margin:0 0 48px;text-align:left}
+  .shead h2{font-size:clamp(30px,4.4vw,52px)}
+  .shead p{margin-top:18px;font-size:18px;color:var(--grey);line-height:1.55;max-width:48ch}
+
+  /* work-for-you (sage) */
+  .work{background:var(--sage);border-radius:34px;margin:0 26px;padding:88px 0 76px}
+  .work .inner{max-width:1200px;margin:0 auto;padding:0 40px}
+  .cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:10px}
+  .dcard{background:var(--navy);color:#fff;border-radius:20px;padding:28px 26px 34px;min-height:290px;display:flex;flex-direction:column}
+  .dcard h3{color:#fff;font-size:21px;margin-bottom:auto}
+  .dcard p{color:#aeb4c0;font-size:14px;line-height:1.6;margin-top:22px}
+
+  /* bento */
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;grid-auto-rows:minmax(220px,auto)}
+  .bcard{border-radius:22px;padding:30px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+  .bcard.sage{background:var(--sage)}
+  .bcard.navy{background:var(--navy);color:#fff}
+  .bcard.green{background:var(--green);color:#fff}
+  .bcard .big{font-family:var(--disp);font-weight:800;font-size:clamp(40px,4.5vw,60px);letter-spacing:-.03em;line-height:1}
+  .bcard.navy .big,.bcard.green .big{color:#fff}
+  .bcard p{font-size:15px;line-height:1.55;margin-top:14px}
+  .bcard.sage p{color:var(--grey)}
+  .bcard.navy p{color:#aeb4c0}
+  .bcard.green p{color:#eafaf1}
+  .bcard h3{font-size:22px;margin-bottom:10px}
+  .bcard.navy h3,.bcard.green h3{color:#fff}
+  .span2{grid-column:span 2}
+  .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,90,90,.5) 1.3px,transparent 1.3px);background-size:18px 18px;opacity:.35;pointer-events:none}
+
+  /* workforce product bento */
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pcard{border-radius:22px;padding:26px;min-height:230px;display:flex;flex-direction:column;position:relative;transition:transform .25s}
+  .pcard:hover{transform:translateY(-4px)}
+  .pcard.sage{background:var(--sage)}
+  .pcard.navy{background:var(--navy);color:#fff}
+  .pcard .pill{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:30px;margin-bottom:auto}
+  .pcard.sage .pill{background:rgba(19,28,50,.07);color:var(--grey)}
+  .pcard.sage.on .pill{background:rgba(210,54,54,.14);color:var(--green)}
+  .pcard.navy .pill{background:rgba(255,255,255,.12);color:#cfd4dd}
+  .pcard h4{font-size:20px;margin:26px 0 8px}
+  .pcard.navy h4{color:#fff}
+  .pcard p{font-size:13.5px;line-height:1.55;color:var(--grey)}
+  .pcard.navy p{color:#aeb4c0}
+  .arrow{position:absolute;bottom:22px;right:22px;width:40px;height:40px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--navy);box-shadow:0 6px 16px -8px rgba(19,28,50,.4)}
+  .pcard.navy .arrow{background:var(--green);color:#fff}
+  .pcard.sage.on .arrow{background:var(--navy);color:#fff}
+
+  /* cta */
+  .cta{padding:30px 0 10px}
+  .cta-band{background:var(--navy);color:#fff;border-radius:34px;padding:96px 40px;text-align:center;position:relative;overflow:hidden}
+  .cta-band h2{color:#fff;font-size:clamp(34px,5.2vw,64px);max-width:16ch;margin:0 auto}
+  .cta-band h2 .mut{color:#5a6480}
+  .cta-band h2 .g{color:var(--green-br)}
+  .cta-band p{margin:22px auto 34px;max-width:520px;color:#aeb4c0;font-size:17px}
+  .cta-band .btn-light:hover{border-color:#fff}
+
+  /* footer */
+  footer{padding:70px 0 44px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;border-top:1px solid var(--line);padding-top:34px}
+  .foot .fl{display:flex;align-items:center;gap:10px}
+  .foot .fl svg{height:20px;color:var(--green)}
+  .foot .fl .wm{font-family:var(--disp);font-weight:800;font-size:16px}
+  .foot .fc{font-size:13px;color:var(--grey)}
+  .foot .fr{display:flex;gap:22px;font-size:13px;color:var(--grey)}
+  .foot .fr a:hover{color:var(--navy)}
+
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* modal */
+  .modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:22px}
+  .modal.open{display:flex}
+  .modal-bg{position:absolute;inset:0;background:rgba(13,21,38,.5);backdrop-filter:blur(4px)}
+  .modal-card{position:relative;z-index:1;width:100%;max-width:440px;background:var(--white);border-radius:24px;padding:40px 34px;box-shadow:0 30px 80px -30px rgba(13,21,38,.6);animation:pop .35s ease;max-height:92vh;overflow:auto}
+  @keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .modal-card h3{font-size:28px;margin-bottom:8px}
+  .modal-card .sub{font-size:14px;color:var(--grey);margin-bottom:26px;line-height:1.55}
+  .modal-close{position:absolute;top:16px;right:18px;background:none;border:none;font-size:24px;color:var(--grey);cursor:pointer;line-height:1}
+  .modal-close:hover{color:var(--navy)}
+  .field{margin-bottom:15px}
+  .field label{display:block;font-size:12px;font-weight:600;color:var(--navy);margin-bottom:7px}
+  .field input{width:100%;font-family:var(--body);font-size:14px;padding:13px 15px;border:1px solid var(--line);border-radius:11px;outline:none;transition:border .2s;background:#fdfcfa}
+  .field input:focus{border-color:var(--green)}
+  .field.err input{border-color:#c0392b}
+  .field .msg{font-size:11px;color:#c0392b;margin-top:5px;display:none}
+  .field.err .msg{display:block}
+  .modal .btn-primary{width:100%;justify-content:center;margin-top:6px}
+  .modal-success{text-align:center;padding:14px 0}
+  .modal-success .ok{width:56px;height:56px;border-radius:50%;background:rgba(210,54,54,.12);color:var(--green);display:grid;place-items:center;margin:0 auto 18px}
+
+  @media(max-width:920px){
+    .cards4{grid-template-columns:repeat(2,1fr)}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .span2{grid-column:span 2}
+    .pgrid{grid-template-columns:repeat(2,1fr)}
+    .navlinks{display:none}
+  }
+  @media(max-width:560px){
+    .hero{padding:130px 0 40px}
+    .work{margin:0 14px;padding:62px 0 54px}
+    .work .inner{padding:0 22px}
+    .cards4,.bento,.pgrid{grid-template-columns:1fr}
+    .span2{grid-column:span 1}
+    .ring{width:300px;height:300px}
+    .cta-band{padding:64px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap"><div class="nav">
+    <a class="brand" href="#">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><g stroke="#fff" stroke-width="6.5" stroke-linecap="round"><path d="M33 31 L25 15"/><path d="M67 31 L75 15"/><path d="M13 63 C13 40 29 27 50 27 C71 27 87 40 87 63 C87 80 72 88 50 88 C28 88 13 80 13 63 Z"/></g><circle cx="24" cy="13" r="6.5" fill="#fff"/><circle cx="76" cy="13" r="6.5" fill="#fff"/><path d="M29 51 Q50 44 71 51 L71 63 Q71 71 63 71 L37 71 Q29 71 29 63 Z" fill="#fff"/><circle cx="41" cy="59.5" r="4.6" fill="#c8102e"/><circle cx="59" cy="59.5" r="4.6" fill="#c8102e"/></svg></span>
+      <span class="wm">Meryn AI</span>
+    </a>
+    <nav class="navlinks">
+      <a href="#capabilities">Capabilities</a>
+      <a href="#how">How it works</a>
+      <a href="#workforce">Workforce</a>
+      <a href="#proof">Why Meryn</a>
+    </nav>
+    <button class="nav-cta" onclick="openAccess()">Request access</button>
+  </div></div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="rv">Smart operations<br>for <span class="mut">every MSME</span></h1>
+      <p class="lead rv">Meet Ben, your agentic ops manager. He runs the busywork of your business—orders, vendors, inventory, follow-ups and reporting—autonomously, around the clock.</p>
+      <div class="cta-row rv">
+        <button class="btn btn-primary" onclick="openAccess()">Get started <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HERO MEDIA PANEL -->
+  <div class="media rv">
+    <div class="media-video">
+      <video autoplay muted loop playsinline preload="auto" poster="meryn-demo-poster.jpg" aria-label="Meryn Ops product demo — Ben at work">
+        <source src="meryn-demo.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <!-- LOGO STRIP -->
+  <div class="logos wrap">
+    <div class="lbl rv">Works with the tools you already run</div>
+    <div class="row rv">
+      <span>WhatsApp</span><span>Gmail</span><span>Tally</span><span>Google&nbsp;Sheets</span><span>Telegram</span><span>Zoho</span>
+    </div>
+  </div>
+
+  <!-- TWO-TONE STATEMENT -->
+  <section class="statement wrap">
+    <h2 class="rv">We are the operating layer <span class="mut">for small business—connecting your tools and running the day so you don't have to.</span></h2>
+  </section>
+
+  <!-- WORK FOR YOU -->
+  <section class="work" id="capabilities">
+    <div class="inner">
+      <div class="shead rv">
+        <h2>Put Meryn to work for you</h2>
+        <p>An agentic manager built for today's small businesses—that goes miles beyond dashboards and to-do lists.</p>
+      </div>
+      <div class="cards4">
+        <div class="dcard rv"><h3>Run operations</h3><p>Takes orders, confirms stock, schedules dispatch and chases what's stuck—end to end, across every channel.</p></div>
+        <div class="dcard rv"><h3>Unlock your data</h3><p>Reconciles payments, watches stock and cashflow, and hands you a plain-language read on the business daily.</p></div>
+        <div class="dcard rv"><h3>Own the whole workflow</h3><p>Manages the process from enquiry to fulfilment to follow-up—escalating only the decisions that need you.</p></div>
+        <div class="dcard rv"><h3>Keep customers warm</h3><p>Replies to enquiries and sends updates in your voice, 24/7, so every customer feels looked after.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF BENTO -->
+  <section class="statement wrap" id="proof" style="padding:100px 0 0">
+    <div class="shead rv" style="margin-bottom:40px"><h2>Built for the businesses that keep the economy running</h2></div>
+    <div class="bento">
+      <div class="bcard sage rv"><div><div class="big">90%</div><p>of recurring ops busywork taken off the founder's plate—automatically.</p></div></div>
+      <div class="bcard navy span2 rv"><div class="dots"></div><div style="position:relative"><h3>Works across every tool you run</h3><p>WhatsApp, Gmail, Tally, Sheets, Telegram, Zoho and more—unified into one autonomous operating layer instead of ten open tabs.</p></div><div style="position:relative" class="big">10+ tools</div></div>
+      <div class="bcard green rv"><div><div class="big">24/7</div><p>Never clocks out. Operations keep moving overnight and on weekends.</p></div></div>
+      <div class="bcard sage span2 rv"><div><h3>One hire that feels like a whole back-office team</h3><p>Start with Ben, your Ops Manager, today and add new agentic teammates as they ship—no headcount, no onboarding backlog.</p></div><div class="big">1 → ∞</div></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="statement wrap" id="how" style="padding:100px 0 0">
+    <div class="shead rv"><h2>Live in days, not quarters</h2><p>No migration, no rip-and-replace. Meryn meets your business where it is.</p></div>
+    <div class="cards4" style="margin-top:0">
+      <div class="dcard rv" style="min-height:230px"><div style="font-size:13px;font-weight:700;color:var(--green-br);letter-spacing:.05em">01</div><h3 style="margin:16px 0 auto">Connect</h3><p>Point Ben at the tools you run on today. No migration required.</p></div>
+      <div class="dcard rv" style="min-height:230px"><div style="font-size:13px;font-weight:700;color:var(--green-br);letter-spacing:.05em">02</div><h3 style="margin:16px 0 auto">Delegate</h3><p>Tell it what "good" looks like in plain language. It takes ownership.</p></div>
+      <div class="dcard rv" style="min-height:230px"><div style="font-size:13px;font-weight:700;color:var(--green-br);letter-spacing:.05em">03</div><h3 style="margin:16px 0 auto">Autonomy</h3><p>It executes, follows up and resolves—escalating only what needs you.</p></div>
+      <div class="dcard rv" style="min-height:230px"><div style="font-size:13px;font-weight:700;color:var(--green-br);letter-spacing:.05em">04</div><h3 style="margin:16px 0 auto">Compound</h3><p>Every day it understands your business better—and you add more teammates.</p></div>
+    </div>
+  </section>
+
+  <!-- WORKFORCE -->
+  <section class="statement wrap" id="workforce" style="padding:100px 0 0">
+    <div class="shead rv"><h2>Ben is the first hire. A whole team is coming.</h2><p>A full roster of agentic employees, purpose-built for MSMEs—so you can staff an entire company without the headcount.</p></div>
+    <div class="pgrid">
+      <div class="pcard sage on rv"><span class="pill">Available now</span><h4>Ben</h4><p>Your Ops Manager. Runs orders, inventory, vendors, follow-ups and reporting—autonomously.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard navy rv"><span class="pill">Coming soon</span><h4>Accountant</h4><p>Books entries, reconciles accounts and keeps you ready for tax season.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard sage rv"><span class="pill">Coming soon</span><h4>Marketer</h4><p>Plans campaigns, writes the posts and keeps your channels alive daily.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard navy rv"><span class="pill">Coming soon</span><h4>Sales Rep</h4><p>Hunts for new leads, pitches exactly what you do and hands them to you ready to close.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard sage rv"><span class="pill">Coming soon</span><h4>Support Agent</h4><p>Answers customers instantly, resolves tickets and escalates the tricky ones.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard navy rv"><span class="pill">Coming soon</span><h4>Recruiter</h4><p>Sources, screens and schedules candidates so hiring stops stalling.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard sage rv"><span class="pill">Coming soon</span><h4>Analyst</h4><p>Turns your messy data into clear decisions, on demand, any question.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard sage rv"><span class="pill">Coming soon</span><h4>CAD Designer</h4><p>Models parts and drafts production-ready CAD from a plain-language brief.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
+      <div class="pcard navy rv"><span class="pill">On the roadmap</span><h4>And more</h4><p>New agentic roles ship continuously. Your workforce grows as you do.</p><span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta wrap">
+    <div class="cta-band rv">
+      <h2>Hire your first <span class="g">agentic</span> employee</h2>
+      <p>Start with Ben, your always-on Ops Manager. Add the rest of the team as they arrive.</p>
+      <div class="cta-row" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-light" onclick="openAccess()">Request early access <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn btn-ghost" href="#workforce" style="color:#fff;border-color:rgba(255,255,255,.3)">Meet the workforce</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div class="foot">
+    <div class="fl">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 100 100" fill="none"><g stroke="#fff" stroke-width="6.5" stroke-linecap="round"><path d="M33 31 L25 15"/><path d="M67 31 L75 15"/><path d="M13 63 C13 40 29 27 50 27 C71 27 87 40 87 63 C87 80 72 88 50 88 C28 88 13 80 13 63 Z"/></g><circle cx="24" cy="13" r="6.5" fill="#fff"/><circle cx="76" cy="13" r="6.5" fill="#fff"/><path d="M29 51 Q50 44 71 51 L71 63 Q71 71 63 71 L37 71 Q29 71 29 63 Z" fill="#fff"/><circle cx="41" cy="59.5" r="4.6" fill="#c8102e"/><circle cx="59" cy="59.5" r="4.6" fill="#c8102e"/></svg></span>
+      <span class="wm">Meryn AI</span>
+    </div>
+    <div class="fc">The agentic ops manager for MSMEs · © 2026</div>
+    <div class="fr"><a href="#capabilities">Capabilities</a><a href="#workforce">Workforce</a><a href="#">Privacy</a></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="accessModal" role="dialog" aria-modal="true" aria-label="Request early access">
+  <div class="modal-bg" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="Close">×</button>
+    <div id="formView">
+      <h3>Request early access</h3>
+      <p class="sub">Join the waitlist for Meryn AI. Tell us a little about you and we'll reach out as your spot opens up.</p>
+      <form id="accessForm" novalidate>
+        <div class="field"><label>Full name</label><input name="name" type="text" autocomplete="name" placeholder="Jane Doe"/><span class="msg">Please enter your name.</span></div>
+        <div class="field"><label>Work email</label><input name="email" type="email" autocomplete="email" placeholder="jane@company.com"/><span class="msg">Enter a valid email address.</span></div>
+        <div class="field"><label>Phone number</label><input name="phone" type="tel" autocomplete="tel" placeholder="+91 98000 00000"/><span class="msg">Please enter a valid phone number.</span></div>
+        <div class="field"><label>Company name</label><input name="company" type="text" autocomplete="organization" placeholder="Acme Trading Co."/><span class="msg">Please enter your company.</span></div>
+        <button class="btn btn-primary" type="submit">Join the waitlist <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+    </div>
+    <div class="modal-success" id="successView" style="display:none">
+      <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
+      <h3>You're on the list</h3>
+      <p class="sub" style="margin-bottom:0">Thanks — we've recorded your details and will be in touch soon about your Meryn AI early access.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+window.openAccess=function(){
+  const m=document.getElementById('accessModal');
+  document.getElementById('formView').style.display='';
+  document.getElementById('successView').style.display='none';
+  m.classList.add('open');document.body.style.overflow='hidden';
+  setTimeout(()=>{const f=m.querySelector('input');f&&f.focus();},60);
+};
+function closeAccess(){document.getElementById('accessModal').classList.remove('open');document.body.style.overflow='';}
+(function(){
+  const modal=document.getElementById('accessModal'),form=document.getElementById('accessForm');
+  modal.addEventListener('click',e=>{if(e.target.hasAttribute('data-close'))closeAccess();});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeAccess();});
+  const emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]+$/, phoneRe=/^[+\d][\d\s().-]{6,}$/;
+  function validate(f){const i=f.querySelector('input'),v=i.value.trim();let ok=v.length>0;if(ok&&i.name==='email')ok=emailRe.test(v);if(ok&&i.name==='phone')ok=phoneRe.test(v);f.classList.toggle('err',!ok);return ok;}
+  form.querySelectorAll('input').forEach(i=>i.addEventListener('input',()=>{const f=i.closest('.field');if(f.classList.contains('err'))validate(f);}));
+  form.addEventListener('submit',e=>{
+    e.preventDefault();let ok=true;form.querySelectorAll('.field').forEach(f=>{if(!validate(f))ok=false;});
+    if(!ok){form.querySelector('.field.err input')?.focus();return;}
+    try{const lead=Object.fromEntries(new FormData(form).entries());lead.ts=new Date().toISOString();const all=JSON.parse(localStorage.getItem('meryn_leads')||'[]');all.push(lead);localStorage.setItem('meryn_leads',JSON.stringify(all));}catch(_){}
+    form.reset();document.getElementById('formView').style.display='none';document.getElementById('successView').style.display='';
+  });
+})();
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(Math.min(i%4,3)*0.06)+'s';io.observe(el);});
+})();
+</script>
+</body>
+</html>
